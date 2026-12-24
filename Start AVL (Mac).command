@@ -26,5 +26,5 @@ fi
 "$NODE" update.js
 
 # caffeinate keeps the Mac awake while the app runs
-caffeinate -i "$NODE" server.js
+caffeinate -i "$NODE" "${AVL_RUN:-server.js}"
 stop "The app has stopped."

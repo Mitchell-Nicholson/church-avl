@@ -50,7 +50,15 @@ In Settings, make a color group and list its fixtures as Lightkey names them. A 
 
 ## Spotify
 
-Needs the Spotify app on the same Mac as this app. Turn it on in Settings, then answer **Allow** when the Mac asks whether Terminal may control Spotify. If you missed that, use System Settings > Privacy & Security > Automation. Add playlist buttons by pasting links from Spotify's Share > Copy link to playlist. Volume is controlled by the music channel on the X32.
+Needs the Spotify app on a Mac. Turn it on in Settings, then answer **Allow** when that Mac asks whether Terminal may control Spotify. If you missed that, use System Settings > Privacy & Security > Automation. Add playlist buttons by pasting links from Spotify's Share > Copy link to playlist. Volume is controlled by the music channel on the X32.
+
+**If Spotify is on a different Mac:**
+
+1. On that Mac, download this repository (green **Code** button > **Download ZIP**), unzip it and move the folder to the Desktop.
+2. Double-click **Start Spotify Helper (Mac).command**. Its window shows an IP address and a helper code. Allow the network and Spotify questions.
+3. In the AVL app, open Settings > Spotify, choose **Another Mac** and enter both.
+
+Keep the helper window open while you use it, and don't let that Mac sleep or change its IP address. The music has to reach the X32 from that Mac for the music slider to control its volume.
 
 Spotify's terms cover personal use, not playing music publicly. Check what your church is licensed for before using it with a congregation.
 

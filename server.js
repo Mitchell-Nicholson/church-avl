@@ -10,7 +10,7 @@ import { ConfigStore, settingsFile, validate, validPin } from './lib/config.js';
 import { X32 } from './lib/x32.js';
 import { COLORS, Lightkey } from './lib/lightkey.js';
 import { ProPresenter } from './lib/propresenter.js';
-import { PROBLEMS, Spotify } from './lib/spotify.js';
+import { PROBLEMS, runOnOtherMac, Spotify } from './lib/spotify.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
@@ -28,7 +28,7 @@ export function createApp({ configFile, demo = false, runSpotify }) {
     x32 = new X32({ ...c.x32, strips: [...c.mics, ...c.music, ...c.speakers], onChange });
     lightkey = new Lightkey({ ...c.lightkey, faders: c.lights, scenes: c.scenes, colors: c.colors, previous: lightkey, onChange });
     pp = new ProPresenter({ ...c.propresenter, onChange });
-    spotify = new Spotify({ ...c.spotify, run: runSpotify, watching: () => viewers.size > 0, onChange });
+    spotify = new Spotify({ ...c.spotify, run: runSpotify ?? (c.spotify.host ? runOnOtherMac(c.spotify) : undefined), watching: () => viewers.size > 0, onChange });
   }
 
   // Roles: 'user' gets the simple page, 'full' gets everything, 'admin' can also change settings.

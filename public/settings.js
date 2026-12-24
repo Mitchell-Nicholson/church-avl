@@ -59,6 +59,13 @@ export async function openSettings(dialog) {
     return { cls: 'light', nodes: [field('Name', label), field('Spotify link', link)], read: () => ({ label: label.value, link: link.value }) };
   } });
   const useSpotify = el('input', { type: 'checkbox', checked: config.spotify.enabled });
+  const where = el('select', {}, el('option', { value: 'here' }, 'This Mac (the one running this app)'), el('option', { value: 'other' }, 'Another Mac'));
+  where.value = config.spotify.host ? 'other' : 'here';
+  const otherHost = input(config.spotify.host, { placeholder: '192.168.1.60', autocapitalize: 'off', spellcheck: false });
+  const otherCode = input(config.spotify.code, { inputMode: 'numeric', maxLength: 6 });
+  const other = el('div', {}, el('p', {}, 'On that Mac, open "Start Spotify Helper (Mac)" from the same app folder. Its window shows both of these.'), el('div', { className: 'fields' }, field('IP address', otherHost), field('Helper code', otherCode)));
+  const showOther = () => { other.hidden = where.value === 'here'; };
+  where.addEventListener('change', showOther); showOther();
   const scan = async (quiet) => {
     try { targets = await api('GET', 'x32/scan'); mics.relabel(); music.relabel(); speakers.relabel(); if (!quiet) toast('Channel names loaded'); }
     catch (e) { if (!quiet) toast(`${e.message}. Save the mixer's address first.`); }
@@ -75,13 +82,14 @@ export async function openSettings(dialog) {
 
   const form = el('form', { onsubmit: async (e) => {
     e.preventDefault(); error.textContent = '';
-    const body = { churchName: church.value, lights: lights.read(), scenes: scenes.read(), colors: colors.read(), mics: mics.read(), music: music.read(), speakers: speakers.read(), spotify: { enabled: useSpotify.checked, playlists: playlists.read() } };
+    const body = { churchName: church.value, lights: lights.read(), scenes: scenes.read(), colors: colors.read(), mics: mics.read(), music: music.read(), speakers: speakers.read(), spotify: { enabled: useSpotify.checked, host: where.value === 'other' ? otherHost.value.trim() : '', port: config.spotify.port, code: otherCode.value.trim(), playlists: playlists.read() } };
     for (const [k, read] of Object.entries(devices)) body[k] = read();
     if (adminPin.value) body.adminPin = adminPin.value;
     if (fullPin.value) body.fullPin = fullPin.value;
     if (!needPin.checked) { if (config.hasAccessPin) body.accessPin = ''; }
     else if (accessPin.value) body.accessPin = accessPin.value;
     else if (!config.hasAccessPin) { error.textContent = 'Enter a simple page PIN, or turn that option off.'; return; }
+    if (useSpotify.checked && where.value === 'other' && !otherHost.value.trim()) { error.textContent = 'Enter the IP address of the Mac that plays Spotify.'; return; }
     save.disabled = true;
     try { await api('PUT', 'config', body); dialog.close(); toast('Settings saved'); } catch (err) { error.textContent = err.message; }
     save.disabled = false;
@@ -96,7 +104,7 @@ export async function openSettings(dialog) {
     el('fieldset', {}, el('legend', {}, 'Microphones'), mics.node),
     el('fieldset', {}, el('legend', {}, 'Music'), music.node),
     el('fieldset', {}, el('legend', {}, 'Speakers'), el('p', {}, 'Main speakers are usually Main LR. Subs may be Main M/C, a matrix or a bus, depending on how your mixer is wired.'), speakers.node),
-    el('fieldset', {}, el('legend', {}, 'Spotify'), el('p', {}, 'Controls the Spotify app on the same Mac as this app. The first time, that Mac will ask to let Terminal control Spotify: choose Allow. In Spotify, use Share > Copy link to playlist to add buttons.'), el('label', {}, useSpotify, ' Use Spotify'), playlists.node),
+    el('fieldset', {}, el('legend', {}, 'Spotify'), el('p', {}, 'Controls the Spotify app on a Mac. The first time, that Mac will ask to let Terminal control Spotify: choose Allow. In Spotify, use Share > Copy link to playlist to add buttons.'), el('label', {}, useSpotify, ' Use Spotify'), field('Spotify plays on', where, 'wide'), other, playlists.node),
     el('fieldset', {}, el('legend', {}, 'PINs'), el('p', {}, 'Items with "Simple page" ticked are what anyone can use. Everything else needs the full controls PIN.'), field('New full controls PIN', fullPin, 'wide'), field('New settings PIN', adminPin, 'wide'), el('label', {}, needPin, ' Ask for a PIN on the simple page too'), accessField),
     el('div', { className: 'sticky' }, error, el('div', { className: 'row' }, el('button', { type: 'button', onclick: () => dialog.close() }, 'Cancel'), save)));
   dialog.replaceChildren(el('h2', {}, 'Settings'), form);
