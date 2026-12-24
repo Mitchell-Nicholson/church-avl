@@ -23,6 +23,12 @@ No. None of the three systems uses them. Each has network control that you turn 
 6. Open Settings again to choose channels. The X32's own channel names appear in the lists.
 7. For each light, control-click the cue in Lightkey, choose **External Control > Copy OSC Address**, and paste it in. A slider needs a cue whose control type is a **fader**.
 
+### Put it in the Dock (Mac)
+
+The church-avl folder holds two apps, **Church AVL** and **Church Broadcast**. Drag them from the folder to the Dock, but leave the originals in the folder. Clicking one starts it if needed, then opens its page.
+
+The app itself still runs in a Terminal window, which stays hidden. Quitting Terminal stops it. The PINs and the address for tablets are shown in that window: click Terminal in the Dock to see them.
+
 On a phone, use the browser's "Add to Home Screen" so it opens like an app.
 
 ## Who can do what

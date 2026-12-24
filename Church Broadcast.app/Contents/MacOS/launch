@@ -1,0 +1,24 @@
+#!/bin/bash
+# Starts Church Broadcast if it isn't running yet, then opens its page.
+main() {
+  local folder start="Start Broadcast (Mac).command" url="http://localhost:8090"
+  folder="$(cd "$(dirname "$0")/../../.." && pwd)"
+  running() { curl -fs --max-time 2 "$url" 2>/dev/null | grep -q "<title>Broadcast</title>"; }
+  problem() { osascript -e "display dialog \"$1\" with title \"Church Broadcast\" buttons {\"OK\"} default button 1 with icon caution" >/dev/null 2>&1; exit 1; }
+
+  if ! running; then
+    [ -f "$folder/$start" ] || problem "Keep this app inside the church-avl folder. To have it in the Dock, drag it there from that folder."
+    osascript -e 'display notification "Starting. This can take a minute the first time." with title "Church Broadcast"' >/dev/null 2>&1
+    # Terminal does the running, out of sight. It keeps the permissions it already has.
+    open -g -j -a Terminal "$folder/$start" || problem "Terminal could not be opened."
+    local tries=0
+    until running; do
+      tries=$((tries + 1))
+      [ "$tries" -lt 300 ] || { open -a Terminal; problem "It did not start. The Terminal window shows what went wrong."; }
+      sleep 1
+    done
+  fi
+  open "$url"
+}
+main
+exit
