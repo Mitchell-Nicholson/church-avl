@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14171c">
+<title>Church AVL</title>
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/app.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body data-tab="lights" data-view="simple">
+<header>
+  <h1 id="church">Church AVL</h1>
+  <div><button id="open-settings" class="quiet" hidden>Settings</button><button id="lock" class="quiet" hidden>Lock</button><button id="view" hidden></button></div>
+</header>
+<div id="notices" role="status"></div>
+<main id="main" hidden>
+  <div class="controls">
+    <section id="lights" class="lights">
+      <h2>Lights</h2>
+      <div id="light-list"></div>
+      <div id="scene-list" class="scenes"></div>
+      <div id="colors" hidden><h2>Colors</h2><div id="color-groups" class="chips" role="group" aria-label="Which lights"></div><div id="palette"></div></div>
+    </section>
+    <section id="sound" class="sound">
+      <h2>Microphones</h2><div id="mic-list"></div>
+      <h2>Music</h2>
+      <div id="spotify" hidden>
+        <p id="song"></p>
+        <div class="transport"><button data-spotify="previous">Previous</button><button id="play" class="primary">Play</button><button data-spotify="next">Skip</button></div>
+        <div id="spotify-lists"></div>
+      </div>
+      <div id="music-list"></div>
+      <div id="speakers"><h2>Speakers</h2><div id="speaker-list"></div></div>
+    </section>
+  </div>
+  <section id="screens" class="screens">
+    <div class="live">
+      <div class="live-text"><h2>On screen now</h2><p id="live-now"></p><p id="live-next"></p></div>
+      <div class="live-buttons">
+        <button data-post="pp/previous">Back</button>
+        <button data-post="pp/next" class="primary">Next slide</button>
+        <button id="clear" class="danger">Clear</button>
+      </div>
+    </div>
+    <div class="picker">
+      <div class="switch" role="group" aria-label="What to show">
+        <button data-mode="media" aria-pressed="true">Media</button><button data-mode="slides" aria-pressed="false">Songs &amp; slides</button>
+      </div>
+      <select id="playlist" aria-label="Playlist"></select>
+      <input id="search" type="search" placeholder="Search this list" aria-label="Search this list">
+      <button id="reload" class="quiet">Refresh</button>
+    </div>
+    <div id="library"></div>
+  </section>
+</main>
+<section id="locked" hidden>
+  <h2>Controls are locked</h2>
+  <p>Someone on the AVL team has locked this. Nothing can be changed from here right now.</p>
+  <button id="unlock">Unlock for everyone</button>
+  <button id="unlock-here" class="quiet">Use on this device only</button>
+</section>
+<nav id="tabs" hidden aria-label="Sections">
+  <button data-go="lights">Lights</button><button data-go="sound">Sound</button><button data-go="screens">Screens</button>
+</nav>
+<dialog id="pin">
+  <form method="dialog"><h2 id="pin-title">Enter PIN</h2>
+    <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" aria-labelledby="pin-title"><p class="error" id="pin-error" role="alert"></p>
+    <div class="row"><button type="button" id="pin-cancel">Cancel</button><button class="primary">Continue</button></div></form>
+</dialog>
+<dialog id="settings"></dialog>
+<div id="toast" role="alert" hidden></div>
+</body>
+</html>

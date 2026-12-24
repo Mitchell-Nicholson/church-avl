@@ -1,0 +1,13 @@
+{
+  "name": "church-avl",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One simple control page for ProPresenter, Lightkey and a Behringer X32",
+  "engines": { "node": ">=20.15" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node tools/demo.js",
+    "test": "node --test test/*.test.js"
+  }
+}
