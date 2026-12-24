@@ -1,0 +1,1 @@
+{ "name": "Church Broadcast", "short_name": "Broadcast", "start_url": "/", "display": "standalone", "background_color": "#14171c", "theme_color": "#14171c", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

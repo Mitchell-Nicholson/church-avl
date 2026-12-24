@@ -62,6 +62,30 @@ Keep the helper window open while you use it, and don't let that Mac sleep or ch
 
 Spotify's terms cover personal use, not playing music publicly. Check what your church is licensed for before using it with a congregation.
 
+## Broadcast (livestream control)
+
+A second app for the livestream: ATEM switching, PTZ cameras, the online mix, slides, and a view of what is going out. It runs beside this one, at the same address but ending in **:8090**.
+
+**Start it:** double-click **Start Broadcast (Mac).command**. The first start downloads about 65 MB of video parts. It uses the same PINs: Full controls PIN to use it, Settings PIN to set it up.
+
+**Set it up** under Settings:
+
+1. **ATEM:** its IP address. The ATEM must be plugged into the network, not only USB.
+2. **Livestream picture:** the ProPresenter screen that feeds your encoder. Pick a capture device or a screen connected to the Mac that runs Broadcast, or a network video address. The Mac asks for permission the first time: allow Terminal under System Settings > Privacy & Security > Camera, or Screen & System Audio Recording.
+3. **Cameras:** each camera's IP address, which ATEM input it is on, and its video address. If a camera doesn't respond, try the other connection types.
+4. **Online mix:** the X32 bus and the channels to show.
+
+**Good to know**
+
+- **The online mix only touches the bus you choose.** If that bus's sends are post-fader on the X32, the room engineer's faders still change the online mix. Set them to pre-fader to keep the two apart.
+- **Follow a person** steers left, right, up and down. It doesn't zoom. Zoom to a waist-up or wider shot first, and leave some room around the person. Tap someone in the picture to follow them instead. It can't recognize faces, so it may pick the wrong person when people cross.
+- Moving a camera by hand always stops following and automatic moves. A camera also stops if the tablet or its video drops out.
+- **Cycle shots when off air** never moves a camera that is on air.
+- Pictures on tablets run a little behind. Don't use them to judge lip sync.
+- The AVL app's **Lock** doesn't lock Broadcast. Broadcast always needs a PIN.
+
+`npm run demo:broadcast` runs it with pretend equipment (PINs 5678 and 1234).
+
 ## Updating
 
 The app updates itself. Each time you start it, it checks this GitHub repository and installs anything newer before opening. It never updates while running, so to get a new version, close the window and start it again.
@@ -94,6 +118,6 @@ Test with nobody in the room:
 
 - **Forgot a PIN:** the Full controls and Settings PINs are shown in the window each time the app starts.
 - **Start over:** stop the app and delete the `.church-avl` folder in your home folder.
-- **Port already in use:** the app is probably already running. To use another port, start it with `PORT=8090 node server.js`.
+- **Port already in use:** the app is probably already running. To use another port, start it with `PORT=8085 node server.js`.
 
 `npm test` runs the automated tests against simulated equipment.

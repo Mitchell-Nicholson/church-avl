@@ -1,7 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
-import { copyFileSync, existsSync, mkdtempSync, realpathSync, rmSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { networkInterfaces, tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
 import { Readable } from 'node:stream';
@@ -14,7 +13,9 @@ import { PROBLEMS, runOnOtherMac, Spotify } from './lib/spotify.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
-const FILES = new Set(['index.html', 'app.js', 'settings.js', 'style.css', 'icon.svg', 'app.webmanifest']);
+const FILES = new Set(['index.html', 'app.js', 'ui.js', 'settings.js', 'style.css', 'icon.svg', 'app.webmanifest']);
+// Read once, so an update installed while the app runs can't mix old and new pages.
+const PAGES = new Map([...FILES].map((name) => [name, readFileSync(join(ROOT, 'public', name))]));
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 
 export function createApp({ configFile, demo = false, runSpotify }) {
@@ -187,7 +188,7 @@ export function createApp({ configFile, demo = false, runSpotify }) {
     if (!url.pathname.startsWith('/api/')) {
       const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
       if (req.method !== 'GET' || !FILES.has(name)) fail(404, 'Not found');
-      const body = await readFile(join(ROOT, 'public', name));
+      const body = PAGES.get(name);
       res.setHeader('content-type', TYPES[extname(name)]);
       res.setHeader('cache-control', 'no-cache');
       res.setHeader('content-security-policy', "default-src 'self'; style-src 'self' 'unsafe-inline'");

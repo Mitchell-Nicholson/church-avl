@@ -64,7 +64,9 @@ export async function update(app, { source = SOURCE, timeout = 10000 } = {}) {
     execFileSync('tar', ['-xzf', 'new.tar.gz', '-C', 'new', '--strip-components', '1'], { cwd: work, stdio: 'ignore' });
     if (fingerprint(fresh) === fingerprint(app)) return 'current';
     // The new version must load, and accept this church's settings, before it replaces anything.
-    execFileSync(process.execPath, [join(fresh, 'server.js'), '--check'], { stdio: 'ignore', timeout: 20000 });
+    for (const part of ['server.js', join('broadcast', 'server.js')]) {
+      if (existsSync(join(fresh, part))) execFileSync(process.execPath, [join(fresh, part), '--check'], { stdio: 'ignore', timeout: 20000 });
+    }
     swap(app, fresh, join(work, 'old'));
     return 'updated';
   } catch (err) {

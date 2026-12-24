@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node server.js",
     "demo": "node tools/demo.js",
+    "demo:broadcast": "node tools/broadcast-demo.js",
     "test": "node --test test/*.test.js"
   }
 }

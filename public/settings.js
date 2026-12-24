@@ -1,4 +1,4 @@
-import { api, el, toast } from './app.js';
+import { api, el, toast } from './ui.js';
 
 const LOUDEST = [[-20, 'Quiet'], [-10, 'Medium'], [-5, 'Loud'], [0, 'Normal max (0 dB)'], [5, '+5 dB'], [10, 'No limit (+10 dB)']];
 const KINDS = [['ch', 'Channel', 32], ['auxin', 'Aux in', 8], ['fxrtn', 'FX return', 8], ['bus', 'Bus', 16], ['mtx', 'Matrix', 6], ['dca', 'DCA', 8], ['main', 'Main LR', 1], ['mono', 'Main M/C', 1]];

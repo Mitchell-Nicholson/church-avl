@@ -7,7 +7,7 @@ import { decode, encode, f, i } from '../lib/osc.js';
 const s = (value) => ({ type: 's', value });
 const bindUdp = (sock, port) => new Promise((r) => sock.bind(port, '127.0.0.1', () => r(sock.address().port)));
 
-export async function fakeX32({ port = 0, names = {} } = {}) {
+export async function fakeX32({ port = 0, names = {}, bus = 0 } = {}) {
   const sock = dgram.createSocket('udp4');
   const values = new Map(); // address -> arg
   const watchers = new Map();
@@ -17,6 +17,10 @@ export async function fakeX32({ port = 0, names = {} } = {}) {
     values.set(`${base}/config/name`, s(name));
     values.set(`${mix}/fader`, f(0.5));
     values.set(`${mix}/on`, i(1));
+    if (bus && !base.startsWith('/bus')) {
+      const send = `${base}/mix/${String(bus).padStart(2, '0')}`;
+      values.set(`${send}/level`, f(0.5)); values.set(`${send}/on`, i(1));
+    }
   }
   sock.on('message', (buf, from) => {
     const { address, args } = decode(buf);
@@ -108,6 +112,8 @@ export async function fakeProPresenter({ port = 0, mediaCount = 6 } = {}) {
     if (p === `/v1/media/playlist/${uuid(51)}`) { const st = Number(url.searchParams.get('start') ?? 0); return json({ id: id(0, 'Service Media', uuid(51)), items: media.slice(st, st + 100) }); }
     if ((m = /^\/v1\/media\/playlist\/[^/]+\/([^/]+)\/trigger$/.exec(p))) { if (!media.some((x) => x.id.uuid === m[1])) return none(); live.media = true; return done(); }
     if ((m = /^\/v1\/media\/([^/]+)\/thumbnail$/.exec(p))) { const x = media.find((y) => y.id.uuid === m[1]); return x ? image(x.id.name) : none(); }
+    if (p === '/v1/looks') return json([{ id: id(0, 'Worship', uuid(70)) }, { id: id(1, 'Sermon', uuid(71)) }]);
+    if (/^\/v1\/look\/[^/]+\/trigger$/.test(p)) return done();
     if (p === '/v1/playlists') return json([{ id: id(0, 'Sunday Morning', uuid(60)), type: 'playlist' }]);
     if (p === `/v1/playlist/${uuid(60)}`) return json({ id: id(0, 'Sunday Morning', uuid(60)), items });
     if ((m = /^\/v1\/playlist\/[^/]+\/(\d+)\/thumbnail\/(\d+)$/.exec(p))) { const t = songs[m[1]]?.[1][m[2]]; return t ? image(t) : none(); }

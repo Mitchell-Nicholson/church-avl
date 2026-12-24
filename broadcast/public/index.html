@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14171c">
+<title>Broadcast</title>
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/app.webmanifest">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/broadcast.css">
+<script type="module" src="/broadcast.js"></script>
+</head>
+<body data-tab="video">
+<header><h1>Broadcast</h1><div id="links"></div><button id="open-settings" class="quiet" hidden>Settings</button></header>
+<div id="notices" role="status"></div>
+<main id="main" hidden>
+  <div class="col">
+  <section id="video">
+    <div class="screen"><canvas data-feed="output"></canvas><p id="output-note"></p><span class="badge">Livestream</span></div>
+    <div id="switcher">
+      <h2>On air</h2><div id="program" class="bus program"></div>
+      <h2>Next</h2><div id="preview" class="bus preview"></div>
+      <button id="more" class="quiet">More sources</button>
+      <div class="take"><button id="cut">Cut</button><button id="auto" class="primary">Fade</button></div>
+      <div class="extras"><button id="black">Fade to black</button><button id="overlay">Overlay</button><button id="record">Record</button></div>
+      <div id="macros" class="chips"></div>
+    </div>
+  </section>
+  <section id="mix" class="sound"><h2 id="mix-title">Online mix</h2><div id="master"></div><div id="channels"></div></section>
+  </div>
+  <div class="col">
+  <section id="cameras">
+    <div id="camera-tabs"></div>
+    <div id="camera" hidden>
+      <div class="screen" id="view"><canvas id="view-canvas"></canvas><div id="people"></div><p id="view-note"></p><span class="badge" id="view-badge"></span></div>
+      <div class="follow"><button id="follow">Follow a person</button><div class="switch" id="pace" role="group" aria-label="Follow speed"></div><span id="follow-note"></span></div>
+      <div class="sticks">
+        <div id="stick" aria-label="Move camera"><div class="nub"></div></div>
+        <div id="zoom" aria-label="Zoom"><span>Zoom in</span><div class="nub"></div><span>Zoom out</span></div>
+        <div class="side"><button id="halt" class="danger">Stop</button><button id="focus">Auto focus</button><button id="home">Center</button></div>
+      </div>
+      <div class="shots-head"><h2>Saved shots</h2><button id="save-mode" class="quiet" aria-pressed="false">Save a shot</button></div>
+      <div id="shots"></div>
+      <div class="shots-head"><h2>Automatic moves</h2><select id="seconds" aria-label="How long"><option value="8">8 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option></select></div>
+      <div id="moves" class="chips"></div>
+    </div>
+  </section>
+  <section id="slides">
+    <div class="live"><div class="live-text"><h2>ProPresenter</h2><p id="live-now"></p><p id="live-next"></p></div>
+      <div class="live-buttons"><button id="back">Back</button><button id="next" class="primary">Next slide</button><button id="clear" class="danger">Clear</button></div></div>
+    <div id="looks" class="chips"></div>
+    <div class="picker"><select id="playlist" aria-label="Playlist"></select><button id="reload" class="quiet">Refresh</button></div>
+    <div id="library"></div>
+  </section>
+  </div>
+</main>
+<nav id="tabs" hidden aria-label="Sections"><button data-go="video">Video</button><button data-go="cameras">Cameras</button><button data-go="mix">Mix</button><button data-go="slides">Slides</button></nav>
+<dialog id="ask"><form method="dialog"><h2 id="ask-title"></h2><input id="ask-input" autocomplete="off" aria-labelledby="ask-title"><p class="error" id="ask-error" role="alert"></p>
+  <div class="row"><button type="button" id="ask-cancel">Cancel</button><button class="primary" id="ask-ok">Continue</button></div></form></dialog>
+<dialog id="settings"></dialog>
+<div id="toast" role="alert" hidden></div>
+</body>
+</html>
